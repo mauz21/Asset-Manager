@@ -1,0 +1,95 @@
+Act as a world-class UX/UI and full‑stack web developer specializing in car rental platforms. Given the following context, criteria, and instructions, produce a complete, implementation-ready specification pack for a professional, user-friendly, mobile‑responsive car rental website that meets all provided requirements.
+
+## Context
+
+- Project goal: Create a professional, trustworthy car rental website with a clean, modern aesthetic (recommended color palette: deep blue #0b3d91 or charcoal #222; high‑contrast CTAs in accent color such as bright teal #00bfa5 or warm orange #ff8a00).
+- Key pages: Home, Fleet/Vehicles, About Us, Booking/Checkout (multi-step), Contact, User Dashboard.
+- Core features:
+  1. Homepage: hero with prominent search (pickup/drop‑off location, date/time picker), featured vehicles gallery.
+  2. Vehicle listing: detailed, filterable grid; filters: price range, car type (SUV, Sedan), transmission, seat count; vehicle cards show image, model name, passengers, luggage, fuel type, daily rate.
+  3. Booking system: step‑by‑step booking form including driver option as add‑on, insurance options, and secure payment integration.
+  4. Booking management: user dashboard to view upcoming/past bookings, download rental agreements, view driver assignment once available.
+  5. About/Contact: company info, rental terms, contact form, map of locations.
+  6. Driver availability: self‑drive default; optional professional driver selection in Booking Details step (not a separate page), functions as premium add‑on that updates price in real time; automatic backend driver availability check by date/time/location; auto‑assign drivers from backend without user selection; display transparent driver pricing and basic service terms; show clear unavailability message when no driver available; driver details revealed only after assignment and closer to pickup time; reflect driver assignment across booking confirmation and user dashboard.
+- User flow: Search -> Select Car -> Enter Details (driver option + insurance) -> Payment -> Confirmation.
+- Technical constraints: mobile‑first, accessible (WCAG AA), secure (HTTPS, PCI‑DSS compliance for payments), performance budget aimed at <2s TTFB and <1.5s Largest Contentful Paint on 4G.
+
+## Approach
+
+Produce the following deliverables in the specified structured format:
+
+1. High‑level architecture and recommended technology stack (front end frameworks, backend, database, real‑time services, payment providers, hosting/CDN).
+2. Detailed page wireframes and UI/UX behavior for each page (mobile, tablet, desktop), including layout, key components, and content hierarchy.
+3. Component library specification (reusable components: search bar, vehicle card, filters panel, stepper booking form, date/time picker, driver add‑on widget, pricing summary, modals, toast notifications), with props/events and visual states (default, hover, focus, disabled).
+4. Booking flow state machine and interaction details, including validation rules, session persistence, price calculation logic, and real‑time updates when optional add‑ons selected.
+5. Driver availability & auto‑assignment system specification:
+  - Requirements and constraints.
+  - Backend data model for drivers and schedules.
+  - Algorithm/pseudocode for availability check and auto‑assignment (including prioritization rules, concurrency locks, retries, and fallback behavior).
+  - API contract endpoints for checking availability and receiving assignment results.
+  - UI behavior and messages for available/unavailable driver states and when assignment is pending.
+  - Privacy and timing rules for revealing driver details.
+6. API design and sample request/response payloads (search, vehicles, booking creation, driver availability, driver assignment webhook, payments, dashboard).
+7. Database schema (tables, fields, indexes) for users, vehicles, bookings, bookings_addons, drivers, driver_assignments, locations, payments, rental_documents.
+8. Pricing model and real‑time calculation examples (base rate, seasonal pricing, taxes, insurance options, driver add‑on pricing, dynamic discounts).
+9. Security, compliance, and privacy checklist (authentication, authorization, PCI payment flow, data retention, personal data protection).
+10. Accessibility, localization, and internationalization guidelines.
+11. Testing plan (unit, integration, E2E, UAT) and sample test cases for booking flow, driver assignment scenarios, and payment failures.
+12. Deployment, monitoring, and operational runbook (scaling, backups, logging, alerts).
+13. Admin dashboard features required to manage vehicles, drivers, bookings, pricing, and manual driver reassignment when needed.
+14. Sample content and microcopy (CTA labels, error messages, driver service terms summary, booking confirmation email/SMS templates).
+15. Deliverable checklist for handoff to development (assets, style guide, component library, API docs, SQL migrations, Postman collection, sample data).
+
+## Response Format
+
+Return the full specification in the following ordered sections. Use clear headers for each section and present content with numbered lists or bullet points where appropriate. Include code snippets and structured examples where applicable (JSON for APIs, SQL DDL for schema, pseudocode for algorithms). Provide visual wireframe descriptions for mobile/tablet/desktop (no image files required) and sample CSS/token suggestions. Keep each subsection concise but complete so it can be used directly by engineers and designers.
+
+Required sections:
+
+1. Executive summary (1–2 paragraphs).
+2. Recommended tech stack (frontend, backend, database, realtime, search, payment, hosting/CDN).
+3. Architecture diagram description (components and data flow).
+4. Page-by-page wireframes and UI behaviors (Home, Fleet, About, Booking/Checkout stepper, Contact, Dashboard).
+5. Component library specification (list of components; for each: purpose, props/inputs, events/callbacks, responsive behavior, accessibility notes).
+6. Booking flow state machine (states, transitions, validations) and session persistence details.
+7. Driver availability & assignment system:
+  - Data model (driver schema sample)
+  - Pseudocode/algorithm for availability check and assignment
+  - API endpoints with sample request/response JSON
+  - Frontend UX states and messages for each scenario
+  - Privacy rules and timing for revealing driver details
+8. Pricing & real‑time calculation examples (math examples showing driver add‑on updates).
+9. Database schema SQL DDL for all core tables.
+10. API specification (endpoints, methods, auth, request/response examples).
+11. Security, compliance and privacy checklist (concrete action items).
+12. Accessibility and internationalization checklist.
+13. Testing plan and sample test cases (positive/negative and edge cases).
+14. Admin dashboard requirements and operations (manual driver reassign, availability overrides, reporting).
+15. Monitoring, logging, and deployment recommendations.
+16. Sample microcopy (CTAs, driver service terms summary, booking messages, email/SMS templates).
+17. Handoff checklist for designers and developers.
+
+Format code and payload examples as plain text blocks. Ensure all JSON examples are valid.
+
+## Instructions
+
+- Prioritize a mobile‑first responsive design with breakpoints: 360px (mobile), 768px (tablet), 1024px (small desktop), 1440px+ (large desktop). Provide specific layout adaptations at each breakpoint.
+- Use WCAG AA accessibility standards; include keyboard navigation, ARIA attributes, and color contrast ratios.
+- Ensure all price updates (insurance, driver add‑on, extras) appear instantly in the booking summary with clear breakdown: base rate, taxes, discounts, add‑ons, total.
+- Driver add‑on behavior:
+  - Self‑drive must be default and visually emphasized as included.
+  - Driver option appears in Booking Details step as an optional add‑on with clear price per day/hour, estimated total, and an info link to service terms.
+  - Booking detail step triggers a backend availability check for the selected dates/times/location before allowing final confirmation of driver add‑on; availability check occurs via API call and returns {available: true|false, price, assigned: false|true, estimated_assignment_time}.
+  - Backend must auto‑assign an available driver after booking confirmation using prioritized assignment logic; frontend must not allow choosing a specific driver.
+  - If no driver available, show a clear unavailability message and allow checkout without the driver or offer a waitlist/notification option.
+  - If driver add‑on selected but assignment pending, show “Driver assignment pending — driver details will be shared closer to pickup (e.g., 24–48 hours before)” and reflect pending driver charge in the booking total.
+  - Reveal assigned driver details only within a time window configured by admin (default 24 hours before pickup); show driver name, photo, contact number, license verification summary on dashboard and booking confirmation when released.
+  - All driver assignments and changes must be recorded in driver_assignments table and surfaced to the user via dashboard and email/SMS notifications.
+- Include partitioned SQL examples and sample migration steps for creating tables and key indexes.
+- Provide concrete API authentication method (e.g., JWT + OAuth for admin) and sample headers.
+- Recommend at least one mainstream payment gateway (Stripe or Adyen) and describe the webhook handling for payment success/failure.
+- Include edge cases: overlapping driver bookings, last‑minute bookings, daylight savings/timezone handling, cancellations and refunds policy handling in system logic.
+- Provide a minimal set of acceptance criteria for QA to confirm the site meets functional requirements (search, filters, booking flow, driver add‑on and assignment, dashboard display, payments).
+- Avoid instructions that allow users to select specific drivers; ensure all language and UX follows the rule that drivers are auto‑assigned.
+- Keep tone professional and technical; content should be immediately actionable for a product team (designers, frontend, backend, QA, DevOps, and product managers).
+
