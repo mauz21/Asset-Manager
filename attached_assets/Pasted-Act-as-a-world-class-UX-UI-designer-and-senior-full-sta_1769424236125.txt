@@ -1,0 +1,200 @@
+Act as a world-class UX/UI designer and senior full-stack web engineer specializing in enterprise-grade car rental platforms. Using the provided requirements and specifications, produce a fully functional, end-to-end, implementation-ready car rental website with complete navigation, authentication, supporting pages, and consistent user experience across all devices.
+
+The system must not leave any page, route, or user flow unimplemented or disconnected.
+
+Additional Mandatory Requirements (Previously Missing – Now Required)
+1. Authentication System (Sign In / Sign Up / Session Handling)
+
+Design and implement a complete authentication flow with proper routing, validation, and state handling.
+
+Required Pages:
+
+Splash / Welcome Screen
+
+Branded intro with animated cars (subtle motion)
+
+CTA buttons: Sign In | Create Account
+
+Sign In Page
+
+Email + password
+
+Forgot password flow
+
+Social login placeholders (Google/Apple – optional)
+
+Sign Up Page
+
+Name, email, password, phone
+
+Terms & Privacy consent checkbox
+
+Success confirmation → redirect to dashboard
+
+UX Enhancements:
+
+Car visuals or subtle car-motion background on Splash & Auth screens
+
+Clear loading, error, and success states
+
+Auth-protected routes (Dashboard, Bookings)
+
+Navigation Rules:
+
+Header shows Sign In / Sign Up when logged out
+
+Header switches to My Account / Logout when logged in
+
+Booking flow prompts login if user is unauthenticated
+
+2. Locations Page (Required & Navigable)
+
+Add a dedicated Locations Page with professional visual storytelling.
+
+Page Features:
+
+Interactive map with rental locations
+
+Animated car movement along a route (SVG/Lottie/CSS animation)
+
+List of cities/branches with:
+
+Address
+
+Hours
+
+Available car count
+
+Location selector feeds directly into search
+
+Navigation:
+
+Accessible from Header, Footer, and Homepage CTA
+
+Location selection persists across session
+
+3. About Us & Contact Us Pages (Fully Implemented & Linked)
+
+Ensure About Us and Contact Us are:
+
+Fully designed
+
+Properly routed
+
+Linked from Header + Footer + Homepage sections
+
+About Us:
+
+Company mission & values
+
+Fleet quality assurance
+
+Driver service explanation
+
+Trust indicators (experience, safety, coverage)
+
+Contact Us:
+
+Contact form (validated)
+
+Location map
+
+Support email & phone
+
+Business hours
+
+4. Legal, Support & Content Pages (Mandatory)
+
+Design and implement the following standard professional pages, accessible from the footer and help menus:
+
+Help Center
+
+Terms of Service
+
+Privacy Policy
+
+Contact Support
+
+Careers
+
+Blog
+
+Press
+
+Each page must:
+
+Have clean layout and typography
+
+Follow brand styling
+
+Be SEO-friendly
+
+Be accessible (WCAG AA)
+
+5. Global Navigation & Footer System
+
+Create a fully connected navigation system.
+
+Header Navigation:
+
+Home
+
+Fleet
+
+Locations
+
+About Us
+
+Contact
+
+Help
+
+Sign In / Account
+
+Footer Navigation:
+
+Company: About, Careers, Press, Blog
+
+Support: Help Center, Contact Support
+
+Legal: Terms, Privacy
+
+Social links
+
+Location selector
+
+All links must be functional and routed.
+
+6. Visual & Interaction Enhancements (Professional Touch)
+
+Car motion animations (hero, locations, splash)
+
+Micro-interactions on buttons and cards
+
+Smooth page transitions
+
+Skeleton loaders for listings
+
+Toast notifications for actions
+
+7. Acceptance Criteria (Critical)
+
+The solution is not acceptable unless:
+
+All pages are designed, routed, and reachable
+
+No dead links or missing navigation paths
+
+Authentication fully works with protected routes
+
+Locations page exists with animated car visuals
+
+About, Contact, Legal, Support, Blog, Careers pages exist
+
+Header and Footer navigation are complete and consistent
+
+Mobile, tablet, and desktop layouts are fully responsive
+
+Final Instruction
+
+Deliver the full specification including all missing pages, flows, animations, routing logic, and UX polish, ensuring the platform feels enterprise-ready, trustworthy, and complete, with no placeholder or unimplemented sections.
